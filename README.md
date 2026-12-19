@@ -36,6 +36,11 @@ reproduce without hours of sampling:
   ("Self", "+ others' motion" and "+ neighbor alignment" with own speed as
   a straight line, no `SpeedSq`) and `zebra_masked5m_k3_log_shift0p1_M2`
   ("+ neighbor alignment" with a 0.1 m neighbor-displacement shift).
+  `zebra_masked5m_k3_log_lin_M0..M4` are the models in use: the same log-scale
+  predictors with own speed as a straight line (no `SpeedSq`), which
+  leave-one-zebra-out prefers on the log scale. Their sensitivity fits are
+  `zebra_masked5m_k3_log_lin_Q0..Q2` (own speed as a quadratic again) and
+  `zebra_masked5m_k3_log_lin_shift0p1_M2` (0.1 m neighbor shift).
 
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
 
@@ -60,7 +65,8 @@ sampler settings and seed 42. `hac_zebra_masked5m_M2_every2` is the
 all-neighbor refit it replaces.
 `hac_zebra_masked5m_k3_log_M2_every2` and `hac_zebra_masked2m_k3_log_M2` are
 the same two refits of the log-scale `zebra_masked5m_k3_log_M2`
-(jgraving/unwrap#485).
+(jgraving/unwrap#485). `hac_zebra_masked5m_k3_log_lin_M2_every2` and
+`hac_zebra_masked2m_k3_log_lin_M2` are those of the linear-speed model in use.
 
 New fits are added here, not to unwrap-data. Keep each file under GitHub's 100 MB limit.
 
