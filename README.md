@@ -32,6 +32,10 @@ reproduce without hours of sampling:
   neighbor distance standardized on the log scale (not log1p) and neighbor
   speed a shifted geometric mean over the 3 nearest neighbors,
   `exp(mean(log((d + 0.05 m) / dt)))` (jgraving/unwrap#485).
+  Sensitivity fits, not pinned by the notebooks: `zebra_masked5m_k3_log_L0..L2`
+  ("Self", "+ others' motion" and "+ neighbor alignment" with own speed as
+  a straight line, no `SpeedSq`) and `zebra_masked5m_k3_log_shift0p1_M2`
+  ("+ neighbor alignment" with a 0.1 m neighbor-displacement shift).
 
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
 
@@ -54,6 +58,9 @@ table rediscretized at 2 m (15,548 steps; predictors standardized within the
 2 m table) for the step-length section of the appendix. Both use the study's
 sampler settings and seed 42. `hac_zebra_masked5m_M2_every2` is the
 all-neighbor refit it replaces.
+`hac_zebra_masked5m_k3_log_M2_every2` and `hac_zebra_masked2m_k3_log_M2` are
+the same two refits of the log-scale `zebra_masked5m_k3_log_M2`
+(jgraving/unwrap#485).
 
 New fits are added here, not to unwrap-data. Keep each file under GitHub's 100 MB limit.
 
