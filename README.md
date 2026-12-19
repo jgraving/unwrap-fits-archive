@@ -13,6 +13,46 @@ The raw study data stays in [jgraving/unwrap-data](https://github.com/jgraving/u
 
 Tracking issue: https://github.com/jgraving/unwrap/issues/467
 
+## `fit_cache/` — pinned model fits
+
+The fits the notebooks and paper figures load instead of refitting, so results
+reproduce without hours of sampling:
+
+- `*.nc` — Python fits (ArviZ InferenceData), with a `*.meta.json` recording
+  the formula, sampler settings, seed and the SHA-256 fingerprint of the data
+  table (`data_sha256`) the fit was made on.
+- `*.rds` — the matching R (brms/CmdStan) fits, where a study has one.
+- `data_rows/<sha256>.json.gz` — the rows of the pinned study tables, named by
+  the fingerprint their fits record, so a fit's input can be checked exactly.
+- File names start with the study: `beetles_*`, `locust_*` (direction choice
+  and density/order), `zebra_*`, `bats_*`, `periwinkles_*`, `periodic_*` and
+  `circular_regression_*`. The zebra fits in use are `zebra_masked5m_k3_*`
+  (group predictors from the 3 nearest neighbors).
+
+## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
+
+The trajectory models refitted to every second step of each animal's path
+(density–order final fit on both halves, the locust direction-choice
+bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model) and
+the five density–order candidates refitted to every third step. Each uses the
+specification, sampler settings and seed of the study's own pinned fit; the
+thinned tables come from `notebooks/heading_autocorrelation/data.py` in
+`jgraving/unwrap`. The locust mixture is the exception: with the study's
+1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk
+ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa`
+and `p_goal`, which are rebuilt from the stored draws on load.
+
+The zebra model now takes its group predictors from the 3 nearest neighbors
+(`zebra_masked5m_k3_*`). `hac_zebra_masked5m_k3_M2_every2` is its "+ neighbor
+alignment" model refitted to every second 5 m step, and
+`hac_zebra_masked2m_k3_M2` the same model fitted to all steps of the zebra
+table rediscretized at 2 m (15,548 steps; predictors standardized within the
+2 m table) for the step-length section of the appendix. Both use the study's
+sampler settings and seed 42. `hac_zebra_masked5m_M2_every2` is the
+all-neighbor refit it replaces.
+
+New fits are added here, not to unwrap-data. Keep each file under GitHub's 100 MB limit.
+
 ## License
 
 See `LICENSE` (copied from unwrap-data at the same commit).
