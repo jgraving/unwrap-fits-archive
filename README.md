@@ -76,3 +76,21 @@ Also cite the study and data deposit of each dataset a fit uses
 ## License
 
 See `LICENSE` (copied from unwrap-data at the same commit).
+
+## `fit_cache/bats_vmu_h2_{pooled,null}` — bat treatment codings for LOIO
+
+Two refits of the bat vMU (`bats_vmu_h2`) that differ only in their treatment
+terms, used for the LOIO comparison of treatment codings (per-individual
+results in unwrap-data `loio/bat_treatment/`):
+
+- `bats_vmu_h2_pooled.nc`: one eye-cover indicator (Eye cover, + Magnet and
+  + Anosmia against Control) in place of the three group contrasts in `mu`,
+  `kappa` and the directed weight.
+- `bats_vmu_h2_null.nc`: no treatment terms.
+
+Same priors, sampler settings and seed as `bats_vmu_h2` (4 chains, tune 2000,
+draws 4000, target_accept 0.9, seed 123), fitted with
+`scratch/bat_loio/fit.py` on the `bat-loio-treatment` branch of
+`jgraving/unwrap`. Gates (`*.gate.json`): pooled R-hat 1.006, bulk ESS 1018,
+tail ESS 1794, 0 divergences; null R-hat 1.004, bulk ESS 1337, tail ESS 2124,
+0 divergences. Moved here from unwrap-data, byte-identical.
