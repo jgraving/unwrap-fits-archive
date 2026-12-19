@@ -28,6 +28,10 @@ reproduce without hours of sampling:
   and density/order), `zebra_*`, `bats_*`, `periwinkles_*`, `periodic_*` and
   `circular_regression_*`. The zebra fits in use are `zebra_masked5m_k3_*`
   (group predictors from the 3 nearest neighbors).
+  `zebra_masked5m_k3_log_*` are the same five models with own speed and
+  neighbor distance standardized on the log scale (not log1p) and neighbor
+  speed a shifted geometric mean over the 3 nearest neighbors,
+  `exp(mean(log((d + 0.05 m) / dt)))` (jgraving/unwrap#485).
 
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
 
