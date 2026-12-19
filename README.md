@@ -111,3 +111,10 @@ draws 4000, target_accept 0.9, seed 123), fitted with
 `jgraving/unwrap`. Gates (`*.gate.json`): pooled R-hat 1.006, bulk ESS 1018,
 tail ESS 1794, 0 divergences; null R-hat 1.004, bulk ESS 1337, tail ESS 2124,
 0 divergences. Moved here from unwrap-data, byte-identical.
+
+### Zebra all-neighbor and k-neighbor sweep fits, log-scale, linear speed (jgraving/unwrap#485)
+
+All fits used seed 42, 4 × 2,000 draws, tune 2,000, target_accept 0.95 and PyMC NUTS, and were sampled concurrently on 161.
+
+- `zebra_masked5m_log_lin_M0..M4`: the five ladder models on the all-neighbor table (`UNWRAP_ZEBRA_NEIGHBOR_K=all`; rows `data_rows/d5522be3…`). All have 0 divergences, max R-hat ≤ 1.0048 and min bulk ESS ≥ 1,619.
+- `zebra_knn_log_lin_<k>`: the final model refit on each `knn_sweep.py` table (k = 2, 3, 4, 6, 8, 12 and all, plus the head3 and conc3 hybrids), each with its gate in `.gate.json`. These are not pinned. k = 6 has 1 divergence; every other fit has 0. All have max R-hat ≤ 1.0038 and min bulk ESS ≥ 1,277.
