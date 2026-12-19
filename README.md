@@ -28,6 +28,19 @@ reproduce without hours of sampling:
   and density/order), `zebra_*`, `bats_*`, `periwinkles_*`, `periodic_*` and
   `circular_regression_*`. The zebra fits in use are `zebra_masked5m_k3_*`
   (group predictors from the 3 nearest neighbors).
+  `zebra_masked5m_k3_log_*` are the same five models with own speed and
+  neighbor distance standardized on the log scale (not log1p) and neighbor
+  speed a shifted geometric mean over the 3 nearest neighbors,
+  `exp(mean(log((d + 0.05 m) / dt)))` (jgraving/unwrap#485).
+  Sensitivity fits, not pinned by the notebooks: `zebra_masked5m_k3_log_L0..L2`
+  ("Self", "+ others' motion" and "+ neighbor alignment" with own speed as
+  a straight line, no `SpeedSq`) and `zebra_masked5m_k3_log_shift0p1_M2`
+  ("+ neighbor alignment" with a 0.1 m neighbor-displacement shift).
+  `zebra_masked5m_k3_log_lin_M0..M4` are the models in use: the same log-scale
+  predictors with own speed as a straight line (no `SpeedSq`), which
+  leave-one-zebra-out prefers on the log scale. Their sensitivity fits are
+  `zebra_masked5m_k3_log_lin_Q0..Q2` (own speed as a quadratic again) and
+  `zebra_masked5m_k3_log_lin_shift0p1_M2` (0.1 m neighbor shift).
 
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
 
@@ -50,6 +63,10 @@ table rediscretized at 2 m (15,548 steps; predictors standardized within the
 2 m table) for the step-length section of the appendix. Both use the study's
 sampler settings and seed 42. `hac_zebra_masked5m_M2_every2` is the
 all-neighbor refit it replaces.
+`hac_zebra_masked5m_k3_log_M2_every2` and `hac_zebra_masked2m_k3_log_M2` are
+the same two refits of the log-scale `zebra_masked5m_k3_log_M2`
+(jgraving/unwrap#485). `hac_zebra_masked5m_k3_log_lin_M2_every2` and
+`hac_zebra_masked2m_k3_log_lin_M2` are those of the linear-speed model in use.
 
 New fits are added here, not to unwrap-data. Keep each file under GitHub's 100 MB limit.
 
@@ -94,3 +111,10 @@ draws 4000, target_accept 0.9, seed 123), fitted with
 `jgraving/unwrap`. Gates (`*.gate.json`): pooled R-hat 1.006, bulk ESS 1018,
 tail ESS 1794, 0 divergences; null R-hat 1.004, bulk ESS 1337, tail ESS 2124,
 0 divergences. Moved here from unwrap-data, byte-identical.
+
+### Zebra all-neighbor and k-neighbor sweep fits, log-scale, linear speed (jgraving/unwrap#485)
+
+All fits used seed 42, 4 × 2,000 draws, tune 2,000, target_accept 0.95 and PyMC NUTS, and were sampled concurrently on 161.
+
+- `zebra_masked5m_log_lin_M0..M4`: the five ladder models on the all-neighbor table (`UNWRAP_ZEBRA_NEIGHBOR_K=all`; rows `data_rows/d5522be3…`). All have 0 divergences, max R-hat ≤ 1.0048 and min bulk ESS ≥ 1,619.
+- `zebra_knn_log_lin_<k>`: the final model refit on each `knn_sweep.py` table (k = 2, 3, 4, 6, 8, 12 and all, plus the head3 and conc3 hybrids), each with its gate in `.gate.json`. These are not pinned. k = 6 has 1 divergence; every other fit has 0. All have max R-hat ≤ 1.0038 and min bulk ESS ≥ 1,277.
