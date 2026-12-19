@@ -53,6 +53,15 @@ all-neighbor refit it replaces.
 
 New fits are added here, not to unwrap-data. Keep each file under GitHub's 100 MB limit.
 
+## `fit_cache/beetles_loio_*` — LOIO exact refits
+
+`beetles_loio_refit_light_without_7.nc`: the beetle light model refitted
+without beetle 7, whose PSIS LOIO estimate had Pareto k̂ 0.74. Same priors,
+sampler settings and seed as `beetles_fit` (4 chains × 2000 draws, seed 42;
+0 divergences, max R-hat 1.003). Its held-out score and the LOIO tables are in
+[jgraving/unwrap-data](https://github.com/jgraving/unwrap-data) `loio/beetle_light/`;
+made by `scratch/beetle_loio/run.py` in jgraving/unwrap.
+
 ## How to cite
 
 See [`CITATION.bib`](CITATION.bib):
