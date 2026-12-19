@@ -53,6 +53,17 @@ all-neighbor refit it replaces.
 
 New fits are added here, not to unwrap-data. Keep each file under GitHub's 100 MB limit.
 
+## How to cite
+
+See [`CITATION.bib`](CITATION.bib):
+
+> Graving, J. M., Sayin, S., Costelloe, B. R., Goldshtein, A., and Foster,
+> J. J. unwrap-fits: model fits for *Unwrapping Circular Statistics with
+> Bayesian Multilevel Models*. <https://github.com/jgraving/unwrap-fits>
+
+Also cite the study and data deposit of each dataset a fit uses
+(<https://circularstats.org/unwrap/datasets/>).
+
 ## License
 
 See `LICENSE` (copied from unwrap-data at the same commit).
