@@ -49,7 +49,7 @@ The trajectory models refitted to every second step of each animal's path
 bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model) and
 the five density–order candidates refitted to every third step. Each uses the
 specification, sampler settings and seed of the study's own pinned fit; the
-thinned tables come from `notebooks/heading_autocorrelation/data.py` in
+thinned tables come from `notebooks/correlated_steps/data.py` in
 `jgraving/unwrap`. The locust mixture is the exception: with the study's
 1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk
 ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa`
@@ -77,7 +77,7 @@ without beetle 7, whose PSIS LOIO estimate had Pareto k̂ 0.74. Same priors,
 sampler settings and seed as `beetles_fit` (4 chains × 2000 draws, seed 42;
 0 divergences, max R-hat 1.003). Its held-out score and the LOIO tables are in
 [jgraving/unwrap-data](https://github.com/jgraving/unwrap-data) `loio/beetle_light/`;
-made by `scratch/beetle_loio/run.py` in jgraving/unwrap.
+made by `notebooks/beetle_light_pollution/exact_loio.py` in jgraving/unwrap.
 
 ## How to cite
 
@@ -107,7 +107,7 @@ results in unwrap-data `loio/bat_treatment/`):
 
 Same priors, sampler settings and seed as `bats_vmu_h2` (4 chains, tune 2000,
 draws 4000, target_accept 0.9, seed 123), fitted with
-`scratch/bat_loio/fit.py` on the `bat-loio-treatment` branch of
+`notebooks/bat_homing/loio/fit.py` in
 `jgraving/unwrap`. Gates (`*.gate.json`): pooled R-hat 1.006, bulk ESS 1018,
 tail ESS 1794, 0 divergences; null R-hat 1.004, bulk ESS 1337, tail ESS 2124,
 0 divergences. Moved here from unwrap-data, byte-identical.
