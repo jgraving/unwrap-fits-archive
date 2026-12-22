@@ -1,5 +1,11 @@
 # unwrap-fits
 
+> **The fits the notebooks pin now live in [jgraving/unwrap-fits-slim](https://github.com/jgraving/unwrap-fits-slim)**
+> (byte-identical copies, about 2.2 GB; jgraving/unwrap#549). `unwrap.pinned` fetches from there first.
+> This repository stays as it is, so every existing pin keeps working. It also holds the fits left out of the slim set:
+> superseded fits, the R thinning refits (`hac_r_*`), the zebra k-nearest-neighbor sweep and the zebra sensitivity fits.
+> New snapshots go to unwrap-fits-slim.
+
 Model fit snapshots for [jgraving/unwrap](https://github.com/jgraving/unwrap): the paper's brms/PyMC fits (`.nc` and `.rds`, with their `.meta.json` sidecars), plus the `fit_cache/data_rows/` input tables.
 
 ## Provenance
@@ -68,7 +74,7 @@ the same two refits of the log-scale `zebra_masked5m_k3_log_M2`
 (jgraving/unwrap#485). `hac_zebra_masked5m_k3_log_lin_M2_every2` and
 `hac_zebra_masked2m_k3_log_lin_M2` are those of the linear-speed model in use.
 
-New fits are added here, not to unwrap-data. Keep each file under GitHub's 100 MB limit.
+New fits are added to jgraving/unwrap-fits-slim, not here or to unwrap-data. Keep each file under GitHub's 100 MB limit.
 
 ## `fit_cache/beetles_loio_*` — LOIO exact refits
 
